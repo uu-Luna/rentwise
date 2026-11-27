@@ -11,9 +11,7 @@
 [![License](https://img.shields.io/badge/License-MIT-22c55e)](#license)
 [![Data](https://img.shields.io/badge/数据-深圳市住建局公开参考价-2563eb)](docs/validation.md)
 
-</div>
 
----
 
 ## 它解决什么问题
 
