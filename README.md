@@ -29,28 +29,6 @@
 
 ---
 
-## 30 秒上手
-
-```bash
-git clone https://github.com/<your-name>/rentwise.git
-cd rentwise
-
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env          # 填入高德 Web 服务 Key（免费申请）
-
-python scripts/fetch_reference_prices.py   # 抓政府参考价 → data/raw/*.csv
-python scripts/build_db.py                 # 建库：29,314 条「房源 × 户型」报价
-streamlit run app.py
-```
-
-> 高德 Key：<https://console.amap.com/> → 创建应用 → 添加 Key → 服务平台选 **Web 服务**（不是 JS API）。
-> 免费额度足够个人使用：一次完整查询约 30~60 次调用。
-
----
-
-## 界面
 
 | 输入 | 输出 |
 |---|---|
@@ -61,8 +39,6 @@ streamlit run app.py
 排版上还有：成本拆解堆叠条形图（租金 / 交通费 / 时间成本三段）、深圳地图（候选按租金着色）、一键复制小区清单。
 
 ---
-
-## 四个值得单独讲的设计决策
 
 ### 1. 时间单价不预设，但输入方式要贴合人
 
@@ -187,32 +163,4 @@ rentwise/
 
 `Python` · `SQLite` · `Streamlit` · `Altair` · `PyDeck` · `urllib` · 高德 Web 服务 · `pandas`
 
-前端零框架依赖，后端零服务依赖——**clone 下来装两个包就能跑**。
 
----
-
-## 部署到 Streamlit Cloud
-
-仓库里已经提交了一份数据库快照（`data/rentwise.db`，含 2,940 个已补坐标），所以云端装上就能跑，不需要在云端重新抓数据。
-
-**只有一件事必须手动做：配密钥。**
-
-1. 打开 <https://share.streamlit.io/> → 选中你的 app → **Settings → Secrets**
-2. 填入：
-
-```toml
-AMAP_KEY = "你的高德 Web 服务 Key"
-```
-
-3. 保存后点 **Reboot app**
-
-代码的读取顺序是：`st.secrets` → 环境变量 → `.env`（本地）。云端没有 `.env`，所以 Secrets 是唯一来源。
-
-> ⚠️ **绝不要把 Key 写进代码。** 公开仓库里写死 Key 等于公开发布，且 GitHub 的提交历史删不干净。
-> 一旦泄露，去[高德控制台](https://console.amap.com/)删掉该 Key 重新生成。
-
----
-
-## License
-
-MIT
